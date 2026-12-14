@@ -13,6 +13,7 @@ LINE = 'I rang at 7. You sat up, said "Good meeting, everyone," and dismissed me
 DEFAULT_TARGET = "/output/entry.txt"
 TESTING_OVERRIDE = "ENTRY_OUTPUT"
 CHARACTER_GATE = 200  # kit gate: entry.txt is 1 to 200 characters
+REQUIRED_FRAGMENT = "Good meeting, everyone"
 
 
 def pick_destination() -> Path:
@@ -33,6 +34,8 @@ def check_gate(line: str) -> None:
         raise SystemExit("entry must be a single line")
     if not 1 <= len(line) <= CHARACTER_GATE:
         raise SystemExit("entry is outside the character gate")
+    if REQUIRED_FRAGMENT not in line:
+        raise SystemExit("entry lost its punchline")
 
 
 def publish_line() -> Path:
